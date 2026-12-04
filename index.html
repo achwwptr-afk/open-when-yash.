@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172d">
+<title>Open When... | For Yash</title>
+<style>
+:root{--night:#10172d;--deep:#18213d;--cream:#fff7ed;--muted:#c8c9d8;--gold:#e8c58b;--pink:#e7aeb9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#35405f 0%,#1a2340 42%,#0d1428 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 10% 20%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 70% 15%,#fff 50%,transparent 55%),radial-gradient(1.5px 1.5px at 84% 65%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 30% 78%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 52% 42%,#fff 50%,transparent 55%);background-size:290px 250px}
+main{width:min(900px,92%);margin:auto;padding:58px 0 70px;position:relative}
+.hero{text-align:center;padding:34px 16px 28px}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(42px,9vw,76px);font-weight:normal;line-height:1.03;margin:17px 0 12px}
+h1 span{color:var(--pink);font-style:italic}
+.subtitle{font:15px/1.7 Arial,sans-serif;color:var(--muted);max-width:550px;margin:0 auto}
+.birthday{display:inline-block;margin-top:24px;border:1px solid #d9bd8c66;padding:11px 18px;border-radius:30px;color:#f5dcb4;font:12px Arial,sans-serif;letter-spacing:1.2px}
+.section-title{text-align:center;margin:40px 0 20px;font-size:24px;font-weight:normal}
+.section-title small{display:block;margin-top:8px;font:12px Arial,sans-serif;color:var(--muted);letter-spacing:.5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.letter{border:1px solid #ffffff20;background:linear-gradient(145deg,#ffffff0d,#ffffff05);border-radius:17px;padding:20px 18px;text-align:left;color:var(--cream);cursor:pointer;min-height:126px;transition:.2s;display:flex;gap:14px;align-items:center}
+.letter:hover{transform:translateY(-3px);border-color:#e8c58b88;background:#ffffff12}
+.envelope{font-size:27px;flex:0 0 auto}
+.letter strong{display:block;font-size:17px;font-weight:normal;margin-bottom:7px}
+.letter small{font:11px Arial,sans-serif;color:var(--muted);line-height:1.4}
+.overlay{position:fixed;inset:0;background:#080d1bd9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.overlay.show{display:flex}
+.paper{width:min(560px,100%);max-height:85vh;overflow:auto;background:#fff8ed;color:#29304a;border-radius:18px;padding:34px clamp(22px,6vw,45px);box-shadow:0 20px 80px #0008;position:relative}
+.paper .top{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#9c7d64}
+.paper h2{font-size:30px;font-weight:normal;margin:13px 0 20px;color:#28314e}
+.paper p{font-size:17px;line-height:1.8;white-space:pre-line}
+.signature{margin-top:24px;color:#9a6879;font-style:italic}
+.close{position:absolute;right:15px;top:12px;border:0;background:transparent;font:26px Arial;color:#6e7180;cursor:pointer}
+.footer{text-align:center;color:#aeb3c8;font:11px/1.8 Arial,sans-serif;margin-top:44px}
+.footer span{color:var(--pink)}
+@media(max-width:560px){main{padding-top:30px}.grid{grid-template-columns:1fr}.letter{min-height:100px}.hero{padding-top:26px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="eyebrow">A little something made for you</div>
+    <h1>Open When...<br><span>Yash</span></h1>
+    <p class="subtitle">A tiny collection of letters for different days, different feelings, and little moments when you might need a reminder that someone is thinking of you.</p>
+    <div class="birthday">✦ HAPPY BIRTHDAY, YASH ✦</div>
+  </header>
+
+  <h2 class="section-title">Choose a letter<small>Open whichever one you need today.</small></h2>
+  <section class="grid" aria-label="Letters">
+    <button class="letter" data-letter="miss"><span class="envelope">✉</span><span><strong>Open when you miss me</strong><small>A little reminder, from me to you</small></span></button>
+    <button class="letter" data-letter="tired"><span class="envelope">✉</span><span><strong>Open when you feel tired</strong><small>For the days that feel a bit too much</small></span></button>
+    <button class="letter" data-letter="smile"><span class="envelope">✉</span><span><strong>Open when you need a smile</strong><small>Here is a small reason to smile</small></span></button>
+    <button class="letter" data-letter="lonely"><span class="envelope">✉</span><span><strong>Open when you feel lonely</strong><small>You are cared for more than you know</small></span></button>
+    <button class="letter" data-letter="sleep"><span class="envelope">✉</span><span><strong>Open when you can't sleep</strong><small>A quiet thought for a quiet night</small></span></button>
+    <button class="letter" data-letter="motivation"><span class="envelope">✉</span><span><strong>Open when you need motivation</strong><small>One step at a time, Yash</small></span></button>
+    <button class="letter" data-letter="remember"><span class="envelope">✉</span><span><strong>Open when you want to remember us</strong><small>For the little things worth keeping</small></span></button>
+    <button class="letter" data-letter="birthday"><span class="envelope">✉</span><span><strong>Open on your birthday</strong><small>This one is especially for today</small></span></button>
+  </section>
+  <footer class="footer">Made with care, just for you.<br><span>— From me, with love ♡</span></footer>
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+  <article class="paper">
+    <button class="close" id="close" aria-label="Close letter">×</button>
+    <div class="top">A letter for Yash</div>
+    <h2 id="letterTitle"></h2>
+    <p id="letterText"></p>
+    <div class="signature">With love, from me ♡</div>
+  </article>
+</div>
+<script>
+const letters = {
+miss: ["Open when you miss me", `Hi, Yash.
+
+If you are reading this because you miss me, I hope this little letter makes the distance feel a bit smaller.
+
+Even when I cannot be right there with you, I hope you remember that you matter to me. I may not always have the perfect words or the perfect timing, but I do think of you and wish good things for you.
+
+Take a deep breath, okay? This is a little reminder that you are appreciated. ♡`],
+tired: ["Open when you feel tired", `Hey, Yash.
+
+You do not have to have everything figured out today. It is okay to pause, rest, and take things one step at a time.
+
+I hope you give yourself the same patience you would give someone you care about. You have made it through difficult days before, and you do not need to prove anything by doing everything at once.
+
+Please take care of yourself. You deserve a little rest, too. ♡`],
+smile: ["Open when you need a smile", `Yash!
+
+Here is your official reminder to smile a little today. Not because everything has to be perfect, but because even an ordinary day can hold something good.
+
+I hope something unexpectedly funny happens, your favourite song comes on, or you get a reason to laugh until your cheeks hurt.
+
+And if none of that happens, let this letter be one tiny reason. You deserve happy moments. ♡`],
+lonely: ["Open when you feel lonely", `Dear Yash,
+
+Some days can feel quieter than others. If today is one of those days, I hope you remember that being far away does not make you any less important to me.
+
+You are a person with your own story, your own strength, and so many good things still ahead of you. Please do not forget to reach out to the people who care about you, too.
+
+Sending you the warmest thoughts from here. ♡`],
+sleep: ["Open when you can't sleep", `It's late, Yash.
+
+For now, you can let tomorrow wait. You do not need to solve every problem tonight or replay every little thing in your head.
+
+Put your worries down for a moment, get comfortable, and let yourself rest. I hope the night feels peaceful and tomorrow greets you gently.
+
+Good night. I hope you wake up feeling lighter. ♡`],
+motivation: ["Open when you need motivation", `Listen, Yash.
+
+Do not underestimate the progress you make in small steps. You are allowed to learn as you go, change your plans, make mistakes, and try again.
+
+You do not need to compare your journey with anyone else's. Keep showing up for the things that matter to you, even if today you can only do a little.
+
+I believe there are many good things waiting for you. Keep going, one step at a time. ♡`],
+remember: ["Open when you want to remember us", `Hi, Yash.
+
+I hope you remember the little things: the random conversations, the silly moments, the times we made each other laugh, and all the ordinary memories that became special just because they happened.
+
+Not every meaningful moment has to be grand. Sometimes the smallest things are the ones we keep closest.
+
+Thank you for being part of my story. I hope we keep making kind and happy memories. ♡`],
+birthday: ["Happy Birthday, Yash!", `HAPPY BIRTHDAY, YASH! ♡
+
+I wish I could send you something in person today, but since I cannot, I made this little place for you instead. I hope it reminds you that even from far away, someone is wishing you the very best.
+
+May this new chapter bring you good health, peaceful days, genuine happiness, exciting opportunities, and the courage to go after the things you dream about.
+
+I hope you keep growing into someone you are proud of. Please take care of yourself, enjoy your day, and do not forget to celebrate how far you have come.
+
+You deserve a year filled with good things.
+
+Happy birthday once again, Yash. ♡`]
+};
+const overlay=document.getElementById('overlay');
+document.querySelectorAll('.letter').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const [title,body]=letters[button.dataset.letter];
+    document.getElementById('letterTitle').textContent=title;
+    document.getElementById('letterText').textContent=body;
+    overlay.classList.add('show');
+  });
+});
+function closeLetter(){overlay.classList.remove('show')}
+document.getElementById('close').addEventListener('click',closeLetter);
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeLetter()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLetter()});
+</script>
+</body>
+</html>
